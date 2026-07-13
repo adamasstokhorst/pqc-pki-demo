@@ -1,0 +1,94 @@
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir              = /home/pqcadmin/pqc-demo/intermediate-ca
+certs            = $dir/certs
+crl_dir          = $dir/crl
+new_certs_dir    = $dir/newcerts
+database         = $dir/index.txt
+serial           = $dir/serial
+RANDFILE         = $dir/private/.rand
+
+private_key      = $dir/private/intermediate-ca.key
+certificate      = $dir/certs/intermediate-ca.crt
+
+crlnumber        = $dir/crlnumber
+crl              = $dir/crl/intermediate-ca.crl
+crl_extensions   = crl_ext
+default_crl_days = 7
+
+default_md       = sha512
+name_opt         = ca_default
+cert_opt         = ca_default
+default_days     = 730
+preserve         = no
+policy           = policy_loose
+
+x509_extensions  = usr_cert
+copy_extensions  = copy
+
+[ policy_loose ]
+countryName            = optional
+stateOrProvinceName    = optional
+localityName           = optional
+organizationName       = optional
+organizationalUnitName = optional
+commonName             = supplied
+emailAddress           = optional
+
+[ req ]
+default_bits       = 4096
+distinguished_name = req_distinguished_name
+string_mask        = utf8only
+default_md         = sha512
+x509_extensions    = v3_intermediate_ca
+prompt             = no
+
+[ req_distinguished_name ]
+countryName            = ID
+stateOrProvinceName    = Special Region of Yogyakarta
+localityName           = Yogyakarta
+organizationName       = Summercorp
+organizationalUnitName = PKI Ops
+commonName             = Summercorp Intermediate CA
+emailAddress           = pki@summercorp.co.id
+
+[ v3_intermediate_ca ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints       = critical, CA:true, pathlen:0
+keyUsage               = critical, digitalSignature, cRLSign, keyCertSign
+
+[ usr_cert ]
+basicConstraints       = CA:FALSE
+nsCertType             = client, email
+nsComment              = "Summercorp User Certificate"
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+keyUsage               = critical, nonRepudiation, digitalSignature, keyEncipherment
+extendedKeyUsage       = clientAuth, emailProtection
+authorityInfoAccess    = OCSP;URI:http://ocsp.summercorp.co.id,caIssuers;URI:http://pki.summercorp.co.id/intermediate-ca.crt
+crlDistributionPoints  = URI:http://pki.summercorp.co.id/intermediate-ca.crl
+
+[ server_cert ]
+basicConstraints       = CA:FALSE
+nsCertType             = server
+nsComment              = "Summercorp Server Certificate"
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer:always
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth
+authorityInfoAccess    = OCSP;URI:http://ocsp.summercorp.co.id,caIssuers;URI:http://pki.summercorp.co.id/intermediate-ca.crt
+crlDistributionPoints  = URI:http://pki.summercorp.co.id/intermediate-ca.crl
+
+[ ocsp_cert ]
+basicConstraints       = CA:FALSE
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = critical, OCSPSigning
+noCheck                = ignored
+
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always

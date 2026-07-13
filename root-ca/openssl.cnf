@@ -1,0 +1,92 @@
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir              = /home/pqcadmin/pqc-demo/root-ca
+certs            = $dir/certs
+crl_dir          = $dir/crl
+new_certs_dir    = $dir/newcerts
+database         = $dir/index.txt
+serial           = $dir/serial
+RANDFILE         = $dir/private/.rand
+
+private_key      = $dir/private/root-ca.key
+certificate      = $dir/certs/root-ca.crt
+
+crlnumber        = $dir/crlnumber
+crl              = $dir/crl/root-ca.crl
+crl_extensions   = crl_ext
+default_crl_days = 30
+
+default_md       = sha512
+name_opt         = ca_default
+cert_opt         = ca_default
+default_days     = 1825
+preserve         = no
+policy           = policy_strict
+
+x509_extensions  = v3_intermediate_ca
+copy_extensions  = copy
+
+[ policy_strict ]
+countryName            = match
+stateOrProvinceName    = match
+localityName           = match
+organizationName       = match
+organizationalUnitName = optional
+commonName             = supplied
+emailAddress           = optional
+
+[ policy_loose ]
+countryName            = optional
+stateOrProvinceName    = optional
+localityName           = optional
+organizationName       = optional
+organizationalUnitName = optional
+commonName             = supplied
+emailAddress           = optional
+
+[ req ]
+default_bits        = 4096
+distinguished_name  = req_distinguished_name
+string_mask         = utf8only
+default_md          = sha512
+x509_extensions     = v3_ca
+prompt              = no
+
+[ req_distinguished_name ]
+countryName            = ID
+stateOrProvinceName    = Special Region of Yogyakarta
+localityName           = Yogyakarta
+organizationName       = Summercorp
+organizationalUnitName = PKI Ops
+commonName             = Summercorp Root CA
+emailAddress           = pki@summercorp.co.id
+
+[ v3_ca ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints       = critical, CA:true, pathlen:1
+keyUsage               = critical, digitalSignature, cRLSign, keyCertSign
+subjectAltName         = @alt_names_ca
+
+[ v3_intermediate_ca ]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints       = critical, CA:true, pathlen:0
+keyUsage               = critical, digitalSignature, cRLSign, keyCertSign
+authorityInfoAccess    = caIssuers;URI:http://pki.summercorp.co.id/root-ca.crt
+crlDistributionPoints  = URI:http://pki.summercorp.co.id/root-ca.crl
+subjectAltName         = @alt_names_intermediate
+
+[ crl_ext ]
+authorityKeyIdentifier = keyid:always
+
+[ alt_names_ca ]
+DNS.1   = summercorp.co.id
+DNS.2   = pki.summercorp.co.id
+email.1 = pki@summercorp.co.id
+
+[ alt_names_intermediate ]
+DNS.1   = intermediate.summercorp.co.id
+email.1 = pki@summercorp.co.id

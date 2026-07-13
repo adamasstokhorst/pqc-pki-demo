@@ -1,0 +1,25 @@
+[ req ]
+default_bits       = 4096
+distinguished_name = req_distinguished_name
+req_extensions     = v3_req
+prompt             = no
+
+[ req_distinguished_name ]
+countryName            = ID
+stateOrProvinceName    = Special Region of Yogyakarta
+localityName           = Yogyakarta
+organizationName       = Summercorp
+organizationalUnitName = Security Infrastructure
+commonName             = vault.summercorp.co.id
+emailAddress           = security@summercorp.co.id
+
+[ v3_req ]
+basicConstraints = CA:FALSE
+keyUsage         = critical, digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName   = @alt_names
+
+[ alt_names ]
+DNS.1 = secrets.summercorp.co.id
+DNS.2 = hsm.summercorp.co.id
+IP.1  = 192.168.1.10

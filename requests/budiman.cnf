@@ -1,0 +1,24 @@
+[ req ]
+default_bits       = 4096
+distinguished_name = req_distinguished_name
+req_extensions     = v3_req
+prompt             = no
+
+[ req_distinguished_name ]
+countryName            = ID
+stateOrProvinceName    = Special Region of Yogyakarta
+localityName           = Yogyakarta
+organizationName       = Summercorp
+organizationalUnitName = Product Design
+commonName             = Budiman
+emailAddress           = budiman@summercorp.co.id
+
+[ v3_req ]
+basicConstraints = CA:FALSE
+keyUsage         = critical, nonRepudiation, digitalSignature, keyEncipherment
+extendedKeyUsage = clientAuth, emailProtection
+subjectAltName   = @alt_names
+
+[ alt_names ]
+email.1 = budiman@summercorp.co.id
+URI.1   = https://dir.summercorp.co.id/users/budiman
